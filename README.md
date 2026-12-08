@@ -29,7 +29,7 @@ Aplikasi lelang proyek IT berbasis web yang telah di-refactor dari PHP Native (*
 ````
 
 ## Pemenuhan Requirement UAS Praktikum PWEB
-````
+
 | Requirement | Implementasi |
 |---|---|
 | CRUD dengan database (min. 2 tabel berelasi) | Tabel `users`, `projects`, `bids` (relasi 1:N). CRUD proyek (`ProjectController`), CRUD penawaran (`BidController`), kelola user (`AdminController`). |
