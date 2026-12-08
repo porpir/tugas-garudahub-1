@@ -17,7 +17,7 @@ class ProjectController extends Controller
         $projects = Project::with('client')
             ->withCount('bids')
             ->when($search !== '', function ($query) use ($search) {$escaped = addcslashes($search, '\\%_');$query->where(function ($q) use ($escaped) {
-                    $q->where('judul', 'like', "\%{$escaped}%")
+                    $q->where('judul', 'like', "%{$escaped}%")
                       ->orWhere('kategori', 'like', "%{$escaped}%");
                 });
             })

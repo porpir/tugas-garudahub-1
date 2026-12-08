@@ -25,3 +25,36 @@ Aplikasi lelang proyek IT berbasis web yang telah di-refactor dari PHP Native (*
          |                           | status (enum)     |                           ^
          +---------------------------------------------------------------------------+
                                               1:N (developer_id)
+
+````
+
+## Pemenuhan Requirement UAS Praktikum PWEB
+````
+| Requirement | Implementasi |
+|---|---|
+| CRUD dengan database (min. 2 tabel berelasi) | Tabel `users`, `projects`, `bids` (relasi 1:N). CRUD proyek (`ProjectController`), CRUD penawaran (`BidController`), kelola user (`AdminController`). |
+| Blade layouting | `layouts/app.blade.php` memakai `@yield('title')` & `@yield('content')`, serta `@include` untuk `partials/navbar`, `partials/flash`, dan `partials/footer`. Semua halaman memakai `@extends('layouts.app')` + `@section`. |
+| Middleware | `auth` & `guest` (bawaan Laravel), `role` (kustom: `App\Http\Middleware\EnsureUserHasRole`), dan `SecurityHeaders`. |
+| Role & hak akses | `klien`, `developer`, `admin`, dibatasi lewat middleware `role:...` di `routes/web.php` dan otorisasi kepemilikan data di controller. |
+
+### Hak akses per role
+| Role | Hak akses |
+|---|---|
+| Guest | Melihat daftar proyek & detail proyek, login, register |
+| Klien | Dasbor, buat/edit/hapus proyek miliknya, pilih pemenang lelang |
+| Developer | Dasbor, ajukan/edit/hapus penawaran miliknya |
+| Admin | Panel admin: ubah role user, hapus user, hapus proyek |
+
+### Akun demo (setelah `php artisan db:seed`, password semua: `password`)
+- Admin: `admin@example.com`
+- Klien: `budi@example.com`
+- Developer: `dewi@example.com`
+
+## Cara Menjalankan
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
