@@ -47,6 +47,11 @@ class Project extends Model
         return $this->hasOne(Bid::class, 'project_id')->where('is_winner', true);
     }
 
+    public function rating(): HasOne
+    {
+        return $this->hasOne(Rating::class, 'project_id');
+    }
+
     public function isOpen(): bool
     {
         return $this->status === 'terbuka' && $this->batas_lelang->toDateString() >= now()->toDateString();
