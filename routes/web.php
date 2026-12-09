@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\RatingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [ProjectController::class, 'index'])->name('home');
@@ -28,6 +29,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/projects/{project}/bids', [BidController::class, 'store'])->name('bids.store');
     Route::post('/projects/{project}/bids/{bid}/pick', [BidController::class, 'pickWinner'])->name('bids.pick');
+    Route::post('/projects/{project}/rating', [RatingController::class, 'store'])->name('ratings.store');
     Route::get('/bids/{bid}/edit', [BidController::class, 'edit'])->name('bids.edit');
     Route::put('/bids/{bid}', [BidController::class, 'update'])->name('bids.update');
     Route::delete('/bids/{bid}', [BidController::class, 'destroy'])->name('bids.destroy');
