@@ -40,7 +40,11 @@
                     </td>
                     <td>Rp {{ number_format($bid->harga, 0, ',', '.') }}</td>
                     <td>{{ $bid->durasi }} hari</td>
-                    <td style="white-space: pre-line;">{{ $bid->proposal }}</td>
+                    <td style="white-space: pre-line;">{{ $bid->proposal }}
+                        @if($bid->is_winner && $project->rating)
+                            <br><strong>Rating: {{ $project->rating->score }}/5</strong>
+                        @endif
+                    </td>
                     <td>
                         @if(auth()->check() && auth()->user()->role === 'klien' && auth()->id() === $project->client_id && $project->status === 'terbuka')
                             <form method="post" action="{{ route('bids.pick', [$project, $bid]) }}" onsubmit="return confirm('Pilih penawaran ini sebagai pemenang?')">
@@ -54,6 +58,28 @@
         </table>
     @endif
 </div>
+
+@if($project->rating)
+    <div class="card">
+        <h2>Rating untuk Developer</h2>
+        <p><strong>{{ $project->rating->score }}/5</strong> untuk {{ $project->rating->developer->name }}</p>
+        @if($project->rating->comment)
+            <p>{{ $project->rating->comment }}</p>
+        @endif
+    </div>
+@elseif(auth()->check() && auth()->user()->role === 'klien' && auth()->id() === $project->client_id && $project->status === 'ditutup')
+    <div class="card">
+        <h2>Beri Rating untuk Developer</h2>
+        <form method="post" action="{{ route('ratings.store', $project) }}">
+            @csrf
+            <label>Skor (1-5)</label>
+            <input type="number" name="score" min="1" max="5" required value="{{ old('score') }}">
+            <label>Komentar (opsional)</label>
+            <textarea name="comment" maxlength="1000">{{ old('comment') }}</textarea>
+            <p><button type="submit">Kirim rating</button></p>
+        </form>
+    </div>
+@endif
 
 @auth
     @if(auth()->user()->role === 'developer')
